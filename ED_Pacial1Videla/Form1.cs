@@ -25,35 +25,29 @@ namespace ED_Pacial1Videla
 
             foreach (char c in expresion)
             {
+                if (c == '(')
                 {
-                    if (c == '(')
+                    Nodo nodo = new Nodo();
+                    nodo.Delimitador = c;
+                    Pila.Agregar(nodo);
+                }
+                else if (c == ')')
+                {
+                    Nodo eliminado = Pila.Eliminar();
+                    if (eliminado == null)
                     {
-                        Nodo nodo = new Nodo();
-                        nodo.Delimitador = c;
-                        Pila.Agregar(nodo);
-                    }
-                    else if (c == ')')
-                    {
-                        Nodo eliminado = Pila.Eliminar();
-                        if (eliminado == null)
-                        {
-                            txtResultado.Text = "Error: expresión no válida";
-                            Mostrar();
-                            return;
-
-                        }
+                        txtResultado.Text = "Error: expresión no válida";
+                        break; 
                     }
                 }
             }
+
             if (Pila.Primero == null)
-            {
                 txtResultado.Text = "Expresión válida";
-            }
             else
-            {
                 txtResultado.Text = "Error: expresión no válida";
-            }
-            Mostrar();
+
+            Mostrar(); 
         }
         private void Mostrar()
         {
@@ -61,7 +55,7 @@ namespace ED_Pacial1Videla
             List<Nodo> nodos = Pila.Listar();
             foreach (Nodo n in nodos)
             {
-                dgvPila.Rows.Add(n.Delimitador);
+                dgvPila.Rows.Add(n.Delimitador.ToString());
             }
         }
 
